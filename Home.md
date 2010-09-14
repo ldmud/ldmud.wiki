@@ -1,1 +1,0 @@
-Welcome to the ldmud-mirror wiki!
