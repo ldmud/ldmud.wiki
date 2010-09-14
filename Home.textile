@@ -2,6 +2,8 @@ Welcome to LDMud.
 
 This repository contains the sources of the LDMud gamedriver.
 It mirrors our primary subversion repository for people who prefer git over svn and can't commit directly to our SVN repository.
-If you have an account at GitHub, please fork it otherwise just clone it with @git clone git://github.com/zesstra/ldmud-mirror.git@.
+If you have an account at GitHub, please fork it otherwise just clone it with 
+
+@git clone git://github.com/zesstra/ldmud-mirror.git@
 
 For detailed information about LDMud, please visit http://www.ldmud.eu/.
