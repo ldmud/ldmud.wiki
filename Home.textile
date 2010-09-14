@@ -6,4 +6,8 @@ If you have an account at GitHub, please fork it otherwise just clone it with
 
 @git clone git://github.com/zesstra/ldmud-mirror.git@
 
+Branch @master@ corresponds to @trunk@ in SVN (3.5.x, development)
+Branch @master-3.3@ corresponds to @3.3/trunk@ in SVN (3.3.x, stable)
+
+
 For detailed information about LDMud, please visit "http://www.ldmud.eu/":http://www.ldmud.eu/
