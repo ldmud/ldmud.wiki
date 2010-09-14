@@ -6,4 +6,4 @@ If you have an account at GitHub, please fork it otherwise just clone it with
 
 @git clone git://github.com/zesstra/ldmud-mirror.git@
 
-For detailed information about LDMud, please visit http://www.ldmud.eu/.
+For detailed information about LDMud, please visit "http://www.ldmud.eu/":http://www.ldmud.eu/
