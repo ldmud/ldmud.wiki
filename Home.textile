@@ -7,7 +7,7 @@ If you want to help us by contributing code, please fork (preferred if you have 
 You can clone this repository with:
 @git clone git://github.com/ldmud/ldmud-mirror.git@
 
-On branch @master@ the current development for 3.5.x is done (3.5.x, unstable)
+On branch @master@ the current development for 3.5.x is done (unstable)
 Branch @master-3.3@ is the current stable branch for 3.3.x.
 
 For detailed information about LDMud, please visit "http://www.ldmud.eu/":http://www.ldmud.eu/
