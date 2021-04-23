@@ -179,6 +179,8 @@ Debugging is complicated because the Python scripts can not be executed outside 
 * [LPC Snippet](https://github.com/ldmud/ldmud/blob/master/doc/examples/python/console.c)
 You'll need to load the Python script from your startup and use `python_console` efun like shown in the LPC snippet.
 
+Be warned that this efun is a security risk. It lets you execute arbitrary Python statements and therefore should only be available in a private development environment.
+
 ## Multithreading
 LDMud does not support multithreading, Python however does. So if you're creating additional threads in Python, you are not allowed to use any LPC routines or datastructures. So copy any needed data into pure Python data structures before using it in another thread.
 
