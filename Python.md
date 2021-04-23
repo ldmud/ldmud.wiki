@@ -29,7 +29,7 @@ ldmud.register_efun("hello", hello_world)
 ```
 This script adds an efun named `hello()` that will print a string on standard output of the driver (not to the player!) and return 1.
 
-The script is executed once and only once at startup. There is no way the execute it again or start another `.py` file.
+The script is executed once and only once at startup. There is no way to execute it again or start another `.py` file.
 
 # Organizing efuns
 ## Dynamically finding efuns
