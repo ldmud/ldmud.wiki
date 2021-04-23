@@ -142,7 +142,8 @@ Beside registered efuns Python code can also be called by certain events. The fo
 * Object creation
 * Object destruction
 * Child process termination
-The react on such an event a Python function has to be registered:
+
+To react on such an event a Python function has to be registered:
 ```python
 import ldmud
 
