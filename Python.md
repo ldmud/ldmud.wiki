@@ -173,6 +173,12 @@ def on_reload():
 ```
 
 # Advanced topics
+## Debugging
+Debugging is complicated because the Python scripts can not be executed outside the LDMud process. Therefore you might want to have a Python console in the MUD environment. The LDMud sources contain an example for it:
+* [Python Script](https://github.com/ldmud/ldmud/blob/master/doc/examples/python/console.py)
+* [LPC Snippet](https://github.com/ldmud/ldmud/blob/master/doc/examples/python/console.c)
+You'll need to load the Python script from your startup and use `python_console` efun like shown in the LPC snippet.
+
 ## Multithreading
 LDMud does not support multithreading, Python however does. So if you're creating additional threads in Python, you are not allowed to use any LPC routines or datastructures. So copy any needed data into pure Python data structures before using it in another thread.
 
