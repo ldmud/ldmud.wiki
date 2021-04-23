@@ -172,3 +172,27 @@ def on_reload():
     os.close(pipe[0])
 ```
 
+# Advanced topics
+## Multithreading
+LDMud does not support multithreading, Python however does. So if you're creating additional threads in Python, you are not allowed to use any LPC routines or datastructures. So copy any needed data into pure Python data structures before using it in another thread.
+
+## Asynchronous programming
+There is support for the Python `asyncio` module. For this you'll need to install the [ldmud-asyncio](https://pypi.org/project/ldmud-asyncio/) package. It allows to execute Python coroutines within LDMud:
+```python
+import ldmud, ldmud_asyncio, asyncio
+
+async def do_exec(prog, cb):
+    proc = await asyncio.create_subprocess_exec(prog, stdout=asyncio.subprocess.PIPE)
+
+    async for line in proc.stdout:
+        cb(line.decode())
+
+    await proc.wait()
+    cb(0)
+
+def efun_exec(prog: str, cb: ldmud.Closure) -> None:
+    # Execute <prog> and call <cb> with each line of its output.
+    asyncio.run(do_exec(prog, cb))
+
+ldmud.register_efun("py_exec", efun_exec)
+```
