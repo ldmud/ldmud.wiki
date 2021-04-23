@@ -118,7 +118,7 @@ def hello(title: str) -> int:
 ```
 
 ## Efun and Lfun calls
-Python code can call efuns and lfuns. Efun calls are done in the context of the calling LPC code (the LPC program that has called the Python efun will be regarded as `this_object()` for the efun resp. `previous_object()` for the lfun call).
+Python code can call efuns and lfuns. These calls are done in the context of the calling LPC code (the LPC program that has called the Python efun will be regarded as `this_object()` for the efun resp. `previous_object()` for the lfun call).
 
 Efun calls can be called using the `ldmud.efuns` namespace:
 ```python
