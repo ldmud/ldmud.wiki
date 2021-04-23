@@ -177,6 +177,7 @@ def on_reload():
 Debugging is complicated because the Python scripts can not be executed outside the LDMud process. Therefore you might want to have a Python console in the MUD environment. The LDMud sources contain an example for it:
 * [Python Script](https://github.com/ldmud/ldmud/blob/master/doc/examples/python/console.py)
 * [LPC Snippet](https://github.com/ldmud/ldmud/blob/master/doc/examples/python/console.c)
+
 You'll need to load the Python script from your startup and use `python_console` efun like shown in the LPC snippet.
 
 Be warned that this efun is a security risk. It lets you execute arbitrary Python statements and therefore should only be available in a private development environment.
