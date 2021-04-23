@@ -135,3 +135,40 @@ import ldmud
 def hello_world(ob: ldmud.Object) -> None:
     ob.functions.send_message("Hello, World!")
 ```
+
+## Events
+Beside registered efuns Python code can also be called by certain events. The following events can be handled with hooks:
+* Heartbeats
+* Object creation
+* Object destruction
+* Child process termination
+The react on such an event a Python function has to be registered:
+```python
+import ldmud
+
+def ping():
+    print("Ping")
+
+ldmud.register_hook(ldmud.ON_HEARTBEAT, ping)
+```
+Further hook names are `ON_OBJECT_CREATED`, `ON_OBJECT_DESTRUCTED` and `ON_CHILD_PROCESS_TERMINATED`. For the object hooks the corresponding Python function will then get the object as an argument.
+
+Additionally Python code can watch for non-blocking sockets:
+```python
+import ldmud, os, select
+
+pipe = os.pipe2(os.O_NONBLOCK | os.O_CLOEXEC)
+
+def received(event):
+    print("Received: %s" % (os.read(pipe[0], 1024),))
+
+ldmud.register_socket(pipe[0], received, select.POLLIN)
+```
+
+Both types of event handlers will not automatically unregistered. If you're using a reload mechanism remember to unregister them when reloading. The `ldmud-efuns` package will call `on_reload()` when reloading:
+```python
+def on_reload():
+    ldmud.unregister_socket(pipe[0])
+    os.close(pipe[0])
+```
+
