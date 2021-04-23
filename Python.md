@@ -28,3 +28,61 @@ def hello_world():
 ldmud.register_efun("hello", hello_world)
 ```
 This script adds an efun named `hello()` that will print a string on standard output of the driver (not to the player!) and return 1.
+
+The script is executed once and only once and startup. There is no way the execute it again or start another `.py` file.
+
+# Organizing efuns
+## Dynamically finding efuns
+For any long running MUDs it is desirable to load additional efuns later or reload efuns to fix bugs. For this there is a Python package [ldmud-efuns](https://pypi.org/project/ldmud-efuns/) that searches Python packages for LDMud entry points. This package can be installed with `pip3`:
+```shell
+pip3 install --user ldmud-efuns
+```
+This package offers a startup function that can be used in the `startup.py`:
+```python
+from ldmudefuns.startup import startup
+
+startup()
+```
+
+The startup function will search for any installed Python package that has LDMud efuns and load and register them. The package already has its own efun `python_reload()` that will be found and registered this way. This efun will do this process again and search for new efuns and reload any existing efuns.
+
+## Implementing own efuns in a package
+If you want your own efun to be found by the startup function from the `ldmud-efuns` package, you'll need to create a Python package, too:
+1. Create an empty directory
+2. Create a subdirectory with the name of your package (eg. `ldmud_hello`)
+3. In the subdirectory put your implementation. You'll need at least a (possibly empty) __init__.py there. For example put a `hello.py` there:
+   ```python
+    def hello_world():
+        print("Hello, world!")
+        return 1
+    ```
+4. In the main directory (beside the `ldmud_hello` in our example) put a `README.md` with a description and a `setup.py`:
+    ```python
+    import setuptools
+
+    with open("README.md", "r") as fh:
+        long_description = fh.read()
+
+    setuptools.setup(
+        name="ldmud-hello",
+        version="0.0.1",
+        author="Me",
+        author_email="my@myself.org"
+        description="Hello World efun for LDMud",
+        long_description=long_description,
+        long_description_content_type="text/markdown",
+        packages=setuptools.find_packages(),
+        entry_points={
+            'ldmud_efun': [
+                  'hello = ldmud_hello.hello:hello_world',
+            ]
+        },
+        zip_safe=False,
+    )
+    ```
+    The `entry_points` entry `ldmud_efun` contains a list of all efuns that the package offers. In this case the efun `hello` will be implemented by the function `hello_world` in the module `ldmud_hello.hello`.
+5. Install the package
+    ```bash
+    python3 setup.py install --user
+    ```
+6. In a running LDMud instance call the efun `python_reload()` that will then find the new efun. (Or reboot the mud, so the startup script will find it.)
