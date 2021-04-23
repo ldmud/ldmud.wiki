@@ -86,3 +86,52 @@ If you want your own efun to be found by the startup function from the `ldmud-ef
     python3 setup.py install --user
     ```
 6. In a running LDMud instance call the efun `python_reload()` that will then find the new efun. (Or reboot the mud, so the startup script will find it.)
+
+# Programming in Python
+## The `ldmud` module
+Python code that is executed by LDMud can use the `ldmud` module.
+```python
+import ldmud
+```
+This module is not available to standalone Python programs.
+
+## Types
+All LPC types are mapped to Python objects. The types `int`, `float`, `string` and `bytes` are converted to Python `int`, `float`, `str` and `bytes`. The other LPC types have their own type in the `ldmud` module: `Object`, `LWObject`, `Array`, `Mapping`, `Struct`, `Closure`, `Symbol`, `QuotedArray`, `Lvalue`.
+
+Python data types like `dict` or `list` can be converted to the corresponding LPC `Mapping` or `Array`, but this must be done explicitly. There is no automatism that does this.
+```python
+import ldmud
+
+python_list = [1, 2, 3]
+lpc_array = ldmud.Array(python_list)
+python_list = list(lpc_array)
+```
+
+The usual operations (array/mapping addition, struct member access, closure call) are available with these objects.
+
+## Efun declaration
+Python efuns can be annotated with type information to offer compile and runtime type checks:
+```python
+def hello(title: str) -> int:
+   print("Hello, %s!" % (title,))
+   return 1
+```
+
+## Efun and Lfun calls
+Python code can call efuns and lfuns. Efun calls are done in the context of the calling LPC code (the LPC program that has called the Python efun will be regarded as `this_object()` for the efun resp. `previous_object()` for the lfun call).
+
+Efun calls can be called using the `ldmud.efuns` namespace:
+```python
+import ldmud
+
+def hello_world() -> None:
+    ldmud.efuns.write("Hello, World!\n")
+```
+
+Lfuns can be called using an `ldmud.Object`. It has a `.functions` member that contains all functions of the object.
+```python
+import ldmud
+
+def hello_world(ob: ldmud.Object) -> None:
+    ob.functions.send_message("Hello, World!")
+```
