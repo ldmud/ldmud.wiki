@@ -50,7 +50,7 @@ The startup function will search for any installed Python package that has LDMud
 If you want your own efun to be found by the startup function from the `ldmud-efuns` package, you'll need to create a Python package, too:
 1. Create an empty directory
 2. Create a subdirectory with the name of your package (eg. `ldmud_hello`)
-3. In the subdirectory put your implementation. You'll need at least a (possibly empty) __init__.py there. For example put a `hello.py` there:
+3. In the subdirectory put your implementation. You'll need at least a (possibly empty) `__init__.py` there. For example put a `hello.py` there:
    ```python
     def hello_world():
         print("Hello, world!")
